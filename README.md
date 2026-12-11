@@ -1,15 +1,12 @@
 # KoenKOS
 
-koenKOS is an X86 64-Bit installer + Kermel + Shell, Written in Rust, Pared with GRUB for as the
+koenKOS is a X86 64-Bit installer + Kermel + Shell, Written in Rust, W/ GRUB for  the
 Boot loader and uses Muliboot2 to load the OS while passing sys info to it, its default state is
 64-Bit. it has Serial port support and, reads the memory Map Grup hands it.
 
 KoenKOS is "UNIX LIKE" Using similar commands (in more detail below).
 
-This README explains every part of the project: what each file does, how the MBR works.
-and which names tie the files
-together.
-
+This README explains The basic parts of the project what each file does,and which names tie the files together.
 
 ## Contents
 
