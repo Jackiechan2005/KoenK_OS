@@ -1,3 +1,13 @@
+//! The kernel shell: shows a prompt, reads a line from the keyboard and runs
+//! the command.
+//!
+//!   kkos@administrator: ~ =>  makedir projects
+//!   kkos@administrator: ~ =>  cd projects
+//!   kkos@administrator: ~/projects =>  createfile todo.txt write a filesystem
+//!   kkos@administrator: ~/projects =>  ls
+//!   todo.txt                        18 bytes
+//!
+//! Nothing about the system is hard-coded here: the files and directories
 //! come from the initrd (built from the project's rootfs/ folder), and the
 //! user name, home directory and hostname are read from /sysapps/userinfo and
 //! /sysapps/hostname every time the prompt is shown. If /sysapps/hostname is
@@ -76,7 +86,7 @@ pub fn run(boot_info: &BootInfo) -> ! {
     println!("Type `help` to see the commands.");
     loop {
         shell.print_prompt();
-        let line = read_line();
+        let line = read_line(&mut shell.fs);
         shell.run_line(&line);
     }
 }
@@ -318,8 +328,8 @@ fn help() {
 
 /// Read one line from the keyboard, echoing it on screen.
 /// Backspace deletes, Enter finishes. The Windows key opens the settings
-/// menu.
-fn read_line() -> String {
+/// menu, which saves its changes in `fs`.
+fn read_line(fs: &mut FileSystem) -> String {
     let mut line = String::new();
     loop {
         match keyboard::wait_key() {
@@ -338,7 +348,7 @@ fn read_line() -> String {
             }
             // The Windows key opens the settings menu; when it closes, the
             // screen (and whatever was typed so far) comes back.
-            Key::Super => settings::open(),
+            Key::Super => settings::open(fs),
             _ => {}
         }
     }
