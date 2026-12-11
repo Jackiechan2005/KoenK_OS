@@ -43,7 +43,7 @@ pub struct Settings {
     pub show_uptime: bool,
 }
 
-/// Used when /etc/kkos.conf is missing or a line is missing from it.
+/// Used when /sysapps/kkos.conf is missing or a line is missing from it.
 const DEFAULTS: Settings = Settings {
     clock_24h: true,
     clock_seconds: true,

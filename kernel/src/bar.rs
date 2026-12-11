@@ -1,12 +1,3 @@
-//! The bar: a blue strip along the top of the screen that stays put while
-//! the shell prints, scrolls and clears below it (vga.rs keeps the top row
-//! reserved for it).
-//!
-//!   [ left text                  CAPS │ BE │ mem 412K/8M │ up 0:03:12 │ 10-12-2026 14:07:33 ]
-//!
-//! The left side is free text (later: the list of open shells). The right
-//! side shows the status items switched on in the settings (config.rs).
-//!
 //! There are no timer interrupts yet, so the bar can't wake itself up every
 //! second. Instead the keyboard calls `tick` regularly while it waits for a
 //! key, and `tick` redraws the bar whenever the second (or the keyboard

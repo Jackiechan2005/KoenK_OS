@@ -19,6 +19,7 @@ mod fs;
 mod heap;
 mod shell;
 mod initrd;
+mod cli_splash;
 mod bar;
 mod settings;
 mod clock;
@@ -53,35 +54,11 @@ pub extern "C" fn kernel_main(multiboot_info_addr: usize) -> ! {
         keyboard::set_layout(keyboard::Layout::BelgianAzerty);
     }
 
+    // The blue bar along the top of the screen; everything else is printed below it.
     bar::init();
-    vga::set_color(Color::LightGreen, Color::Black);
-    println!("Welcome to KoenK OS!");
-    println!("Powerd By KoenK Kernel");
-    vga::set_color(Color::LightGray, Color::Black);
-    println!("The kernel is running in 64-bit long mode.");
-    println!();
 
-    if let Some(cmdline) = boot_info.command_line().filter(|c| !c.is_empty()) {
-        println!("Command line: {cmdline}");
-    }
-
-    println!();
-    println!("Memory map from the bootloader:");
-    let mut usable_bytes = 0;
-    if let Some(regions) = boot_info.memory_map() {
-        for region in regions {
-            println!(
-                "  {:#018x} - {:#018x}  {}",
-                region.base,
-                region.base + region.length,
-                region.kind_name()
-            );
-            if region.is_usable() {
-                usable_bytes += region.length;
-            }
-        }
-    }
-    println!("Usable RAM: {} MiB", usable_bytes / (1024 * 1024));
+    // The welcome screen (cli_splash.rs).
+    cli_splash::device_welcome(&boot_info);
 
     shell::run(&boot_info)
 }

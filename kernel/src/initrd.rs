@@ -36,7 +36,7 @@ pub fn unpack(fs: &mut FileSystem, archive: &[u8]) -> Result<Summary, &'static s
         }
 
         let path = full_path(header).ok_or("bad file name in a tar header")?;
-        // tar stores "./etc/hostname" and "etc/" -> "etc/hostname" and "etc"
+        // tar stores "./sysapps/hostname" and "sysapps/" -> "sysapps/hostname" and "etc"
         let path = path.trim_start_matches("./").trim_matches('/');
 
         if !path.is_empty() {

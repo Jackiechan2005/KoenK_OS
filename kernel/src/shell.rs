@@ -322,8 +322,8 @@ fn help() {
     println!("  help                       show this list");
     println!("  showcon <file>             show a file's contents");
     println!("  clear                      clears screen");
-    println!("Paths: /usr/src (absolute), docs (relative), .. (up), ~ (home)");
-    println!("Press the Windows key for settings.");
+    println!("  Paths: /usr/src (absolute), docs (relative), .. (up), ~ (home)");
+    println!("  Press the Windows key for settings.");
 }
 
 /// Read one line from the keyboard, echoing it on screen.
