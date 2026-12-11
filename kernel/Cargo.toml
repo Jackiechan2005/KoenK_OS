@@ -1,0 +1,14 @@
+[package]
+name = "kernel"
+version = "0.1.0"
+edition = "2024"
+
+# No dependencies: everything in this kernel is written from scratch.
+[dependencies]
+
+# There is no OS to unwind the stack for us, so a panic just stops.
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"

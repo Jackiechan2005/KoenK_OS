@@ -1,0 +1,8 @@
+[build]
+# Build for bare-metal x86_64: no operating system, no standard library.
+target = "x86_64-unknown-none"
+
+[target.x86_64-unknown-none]
+# Link at fixed addresses (see linker.ld) instead of producing a relocatable
+# executable. GRUB loads the kernel exactly where the linker script says.
+rustflags = ["-C", "relocation-model=static"]

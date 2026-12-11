@@ -1,0 +1,23 @@
+# Cargo output
+/target/
+
+# Everything make generates (kernel.bin, initrd, images, ISO staging)
+/build/
+
+# Images and ISOs anywhere in the tree
+*.iso
+*.img
+
+# Patches and packages
+*.diff
+*.patch
+*.deb
+
+# Editor junk
+.vscode/
+.idea/
+*.swp
+*~
+
+/Documentation/Filesystem.md
+/Documentation/OS_Map.md
