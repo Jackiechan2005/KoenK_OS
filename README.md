@@ -18,38 +18,53 @@ This README explains The basic parts of the project what each file does,and whic
 
 ## 1. Compiling the ISO
 
-### SETUP IN DEBIAN
+### First Download The following Dependencies:
 
-currently ISO creation is only supported in LINUX below is how ton set it up compile it in linux.
+1. Rust
 
-```bash
+```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 rustup update
 rustup target add x86_64-unknown-none
-
-sudo apt install build-essential grub-pc-bin grub-common xorriso mtools qemu-system-x86
 ```
 
-Package            Why it's needed                                                        
-                   
-`build-essential` - `cc` linker for `build.rs` (a program Cargo builds and runs on your PC) 
-`grub-pc-bin`     - the BIOS version of GRUB that goes into the ISO                        
-`grub-common`     - `grub-mkrescue` and `grub-file`                                        
-`xorriso`         - writes the ISO image for `grub-mkrescue`                               
-`mtools`          - used by `grub-mkrescue` for the EFI part of the ISO                    
-`qemu-system-x86` - the emulator that runs the OS                                          
+2. System pachages
 
-### Commands
+- Build-essential     |         This gives the `make` command used to compile the iso that `build.rs` needs.
+- grub-pc-bin         |         The BIOS version for GRUB that goes into the ISO and onto Installed disks.
+- grub0cinnib         |         grub-mkrescue Builds the iso and grub-mkimage (Builds core.img).
+- xorriso             |         writes the ISO file for grub-mkrescue.
+- mtools              |         mmd/mcopy, which put files into system.img.
+- dosfstools          |         mkfs.fat, which formats system.img as FAT16.
+- qumu-syste,-x86     |         Only needed to run in QUMU but not nessessary.
+- git                 |         To Pull the repo from github
 
-Command     What it does                                                         
-`make`      build the kernel and the bootable ISO (`build/os.iso`)
+### To install necessary packages
 
-### Renaming the OS
+```
+sudo apt install build-essential grub-pc-bin grub-common xorriso mtools dosfstools qemu-system-x86
+```
 
-The name appears in two places: the welcome line in `src/main.rs` and the
-menu entry in `grub/grub.cfg`.
+3. DOWNLOAD THE KERNEL:
+   
+To download the Kernel from our official source run the command below:
 
----
+for the love of god dont forget to pick the correct directory.
+
+```
+git clone (LINK TO THE GITHUB REPO)
+```
+
+4. Compile KKKernal
+
+to do this enter the directory with the `make file`
+
+```
+make run
+```
+
+
+
 
 ## 2. Boot Diagram
 
